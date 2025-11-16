@@ -16,6 +16,14 @@ app = Flask(__name__)
 CORS(app)  # Enable CORS for all routes
 
 
+@app.route("/api/hello") # visit http://127.0.0.1:5000/api/hello
+def hello():
+    return jsonify({"message" : "Hello from Flask!"})
+
+if __name__ == "__main__":
+    app.run(port=5000, debug=True)
+
+
 @app.route("/api/bigquerytest") # visit http://127.0.0.1:5000/api/bigquerytest
 def bigquery_test():
     client = bigquery.Client()
@@ -24,13 +32,17 @@ def bigquery_test():
     row = list(result)[0]
     return {"result": row.message}
 
+    # client = bigquery.Client()
+    # query = """
+    #   SELECT name, gender
+    #   FROM `bigquery-public-data.usa_names.usa_1910_2013`
+    #   LIMIT 5
+    # """
+    # rows = client.query(query).result()
+
+    # return {"data": [dict(r) for r in rows]}
+
+
+
 # make sure you run below to init Google Cloud credentials
 # export GOOGLE_APPLICATION_CREDENTIALS="./keys/service-account.json"
-
-
-@app.route("/api/hello") # visit http://127.0.0.1:5000/api/hello
-def hello():
-    return jsonify({"message" : "Hello from Flask!"})
-
-if __name__ == "__main__":
-    app.run(port=5000, debug=True)
